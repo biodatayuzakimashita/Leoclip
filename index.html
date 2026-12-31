@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101116">
+    <meta name="description"
+          content="AI Clip Finder untuk mencari momen terbaik dari replay YouTube.">
+
+    <title>AI Clip Finder</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">▶</div>
+
+            <div>
+                <h1>AI Clip Finder</h1>
+                <p>Find your best moments</p>
+            </div>
+        </div>
+
+        <button id="themeToggle"
+                class="icon-button"
+                type="button"
+                aria-label="Ganti tema">
+            ◐
+        </button>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">AI VIDEO TOOL</span>
+            <h2>Find the best clips.</h2>
+            <p>
+                Masukkan link replay YouTube untuk mencari
+                momen terbaik secara otomatis.
+            </p>
+        </section>
+
+        <section class="panel">
+
+            <form id="analyzeForm">
+
+                <div class="field">
+                    <label for="videoUrl">
+                        YouTube URL
+                    </label>
+
+                    <div class="input-group">
+
+                        <input
+                            type="text"
+                            id="videoUrl"
+                            placeholder="https://youtu.be/..."
+                            autocomplete="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            required
+                        >
+
+                        <button
+                            id="pasteBtn"
+                            type="button"
+                            class="btn btn-secondary">
+                            Paste
+                        </button>
+
+                        <button
+                            id="clearBtn"
+                            type="button"
+                            class="btn btn-secondary">
+                            ✕
+                        </button>
+
+                    </div>
+
+                    <small id="urlError"
+                           class="error-text"
+                           hidden>
+                    </small>
+                </div>
+
+                <div id="videoInfo"
+                     class="video-info"
+                     hidden>
+
+                    <img id="videoThumbnail"
+                         alt="Thumbnail YouTube">
+
+                    <div>
+                        <strong id="videoTitle">
+                            YouTube Video
+                        </strong>
+
+                        <p id="videoId"></p>
+                    </div>
+
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="field">
+                        <label for="clipCount">
+                            Jumlah klip
+                        </label>
+
+                        <select id="clipCount">
+                            <option value="5">5 klip</option>
+                            <option value="10">10 klip</option>
+                            <option value="20">20 klip</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="clipDuration">
+                            Durasi klip
+                        </label>
+
+                        <select id="clipDuration">
+                            <option value="15-30">
+                                15–30 detik
+                            </option>
+
+                            <option value="30-60" selected>
+                                30–60 detik
+                            </option>
+
+                            <option value="60-90">
+                                60–90 detik
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="momentType">
+                            Jenis momen
+                        </label>
+
+                        <select id="momentType">
+                            <option value="all">
+                                Semua momen
+                            </option>
+
+                            <option value="funny">
+                                Lucu
+                            </option>
+
+                            <option value="dramatic">
+                                Dramatis
+                            </option>
+
+                            <option value="important">
+                                Momen penting
+                            </option>
+
+                            <option value="exciting">
+                                Menegangkan
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="language">
+                            Bahasa hasil
+                        </label>
+
+                        <select id="language">
+                            <option value="id">
+                                Indonesia
+                            </option>
+
+                            <option value="en">
+                                English
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="analyzeBtn"
+                    class="btn btn-primary btn-full">
+
+                    ✦ Cari Klip Terbaik
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <section id="statusPanel"
+                 class="panel status-panel"
+                 aria-live="polite"
+                 hidden>
+
+            <div class="status-content">
+
+                <div class="spinner"></div>
+
+                <div>
+                    <strong id="statusTitle">
+                        Menganalisis video
+                    </strong>
+
+                    <p id="statusMessage">
+                        Mohon tunggu...
+                    </p>
+                </div>
+
+            </div>
+
+            <button id="cancelBtn"
+                    class="btn btn-secondary"
+                    type="button">
+                Batalkan
+            </button>
+
+        </section>
+
+        <section id="resultsSection" hidden>
+
+            <div class="results-header">
+
+                <div>
+                    <h2>Recommended Clips</h2>
+                    <p id="resultCount"></p>
+                </div>
+
+                <button id="resetBtn"
+                        type="button"
+                        class="btn btn-secondary">
+                    Reset
+                </button>
+
+            </div>
+
+            <div class="sort-row">
+
+                <label for="sortBy">
+                    Urutkan:
+                </label>
+
+                <select id="sortBy">
+
+                    <option value="score">
+                        Skor tertinggi
+                    </option>
+
+                    <option value="time">
+                        Timestamp
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div id="clipList"
+                 class="clip-list">
+            </div>
+
+        </section>
+
+        <section id="previewPanel"
+                 class="panel"
+                 hidden>
+
+            <div class="results-header">
+
+                <h2>Clip Preview</h2>
+
+                <button id="closePreview"
+                        type="button"
+                        class="btn btn-secondary">
+                    Tutup
+                </button>
+
+            </div>
+
+            <div id="playerContainer"
+                 class="player-container">
+            </div>
+
+            <p id="previewInfo"
+               class="muted">
+            </p>
+
+        </section>
+
+        <div id="toast"
+             class="toast"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        AI Clip Finder · Temporary Session
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+</html>
