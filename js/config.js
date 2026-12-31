@@ -1,13 +1,11 @@
-
 export const CONFIG = Object.freeze({
 
     APP_NAME: "AI Clip Finder",
 
-    // true = frontend demo tanpa backend
-    // false = gunakan backend asli
-    DEMO_MODE: true,
+    DEMO_MODE: false,
 
-    API_BASE: "/api",
+    API_BASE:
+        "https://leoclip-api.genshintester1111.workers.dev/api",
 
     ENDPOINTS: {
         ANALYZE: "/analyze",
